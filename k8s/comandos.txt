@@ -1,0 +1,28 @@
+# Namespace
+kubectl apply -f k8s/namespace.yaml
+
+# DBs
+kubectl apply -f k8s/postgres-init-configmap.yaml
+kubectl apply -f k8s/postgres-deployment.yaml
+kubectl apply -f k8s/postgres-service.yaml
+
+kubectl apply -f k8s/mysql-deployment.yaml
+kubectl apply -f k8s/mysql-service.yaml
+
+# Esperar
+kubectl wait --for=condition=ready pod -l app=postgres -n polizas --timeout=180s
+kubectl wait --for=condition=ready pod -l app=mysql -n polizas --timeout=180s
+
+# Microservicios
+kubectl apply -f k8s/cliente-deployment.yaml
+kubectl apply -f k8s/cliente-service.yaml
+
+kubectl apply -f k8s/plan-deployment.yaml
+kubectl apply -f k8s/plan-service.yaml
+
+kubectl apply -f k8s/poliza-deployment.yaml
+kubectl apply -f k8s/poliza-service.yaml
+
+# Ver para capturas
+kubectl get pods -n polizas
+kubectl get services -n polizas
